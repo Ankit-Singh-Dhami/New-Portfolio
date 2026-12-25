@@ -1,561 +1,2649 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="scroll-smooth">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ASD Portfolio</title>
-
-    <script>
-      document.documentElement.classList.remove("no-js");
-      document.documentElement.classList.add("js");
-    </script>
-    <link rel="stylesheet" href="css/vendor.css" />
-    <link rel="stylesheet" href="css/styles.css" />
-
-    <link rel="icon" type="image/png" sizes="32x32" href="asd_logo_32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="asd_logo_16x16.png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ankit Singh Dhami — Developer, Builder & Explorer</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <link rel="manifest" href="site.webmanifest" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: "#f4ecdd",
+              "cream-dark": "#e8dcc7",
+              berry: "#a11653",
+              "berry-deep": "#831043",
+              hotpink: "#ff4b8b",
+              "hotpink-soft": "#ff99be",
+              sticky: "#fdf39e",
+              selectblue: "#c9e4ff",
+              selectline: "#3b82f6",
+              ink: "#1f1b1d",
+            },
+            fontFamily: {
+              script: ['"Playfair Display"', "Georgia", "serif"],
+              display: ['"Space Grotesk"', "Inter", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        color: #1f1b1d;
+        background-color: #f4ecdd;
+        overflow-x: hidden;
+      }
+
+      .paper-cream {
+        background-color: #f4ecdd;
+        background-image:
+          radial-gradient(rgba(31, 27, 29, 0.045) 1px, transparent 0),
+          radial-gradient(rgba(161, 22, 83, 0.03) 1px, transparent 0);
+        background-size: 26px 26px;
+        background-position:
+          0 0,
+          13px 13px;
+      }
+
+      .paper-berry {
+        background-color: #a11653;
+        background-image:
+          radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0),
+          radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 0);
+        background-size: 24px 24px;
+        background-position:
+          0 0,
+          12px 12px;
+      }
+
+      .editor-box {
+        position: relative;
+        border: 2px dashed #1f1b1d;
+      }
+      .editor-box-light {
+        position: relative;
+        border: 2px dashed rgba(255, 255, 255, 0.9);
+      }
+      .handle {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        background: #ff4b8b;
+        border: 2px solid #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+        pointer-events: none;
+        z-index: 10;
+      }
+      .handle-tl {
+        top: -6px;
+        left: -6px;
+      }
+      .handle-tr {
+        top: -6px;
+        right: -6px;
+      }
+      .handle-bl {
+        bottom: -6px;
+        left: -6px;
+      }
+      .handle-br {
+        bottom: -6px;
+        right: -6px;
+      }
+
+      .select-block {
+        position: relative;
+        background-color: #c9e4ff;
+        color: #1f1b1d;
+        padding: 12px 16px;
+        border-left: 2px solid #3b82f6;
+        border-right: 2px solid #3b82f6;
+      }
+      .select-block::before,
+      .select-block::after {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: #3b82f6;
+      }
+      .select-block::before {
+        top: -5px;
+        left: -5px;
+      }
+      .select-block::after {
+        bottom: -5px;
+        right: -5px;
+      }
+
+      .pink-tape {
+        background: linear-gradient(
+          135deg,
+          #ff5f98 0%,
+          #ff3e83 55%,
+          #e62f71 100%
+        );
+        box-shadow: 0 4px 10px rgba(161, 22, 83, 0.28);
+        clip-path: polygon(1% 6%, 98% 0%, 100% 88%, 97% 98%, 2% 94%, 0% 18%);
+      }
+
+      .washi-tape {
+        background: rgba(253, 243, 158, 0.9);
+        box-shadow: 0 2px 6px rgba(31, 27, 29, 0.14);
+        clip-path: polygon(2% 0%, 98% 4%, 100% 96%, 0% 92%);
+      }
+
+      .sticky-note {
+        background: linear-gradient(
+          160deg,
+          #fff8b8 0%,
+          #fdf39e 60%,
+          #f7e672 100%
+        );
+        box-shadow: 0 8px 18px rgba(31, 27, 29, 0.14);
+      }
+
+      .halftone-burst {
+        background-image: radial-gradient(
+          rgba(255, 75, 139, 0.42) 2px,
+          transparent 2px
+        );
+        background-size: 9px 9px;
+        border-radius: 9999px;
+      }
+
+      .tilt-card {
+        transition:
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.28s ease;
+      }
+      .tilt-card:hover {
+        transform: translateY(-4px) rotate(0deg) scale(1.01);
+        box-shadow: 0 14px 28px rgba(31, 27, 29, 0.15);
+      }
+
+      @keyframes marqueeScroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marqueeScroll 30s linear infinite;
+      }
+      .marquee-wrap:hover .marquee-track {
+        animation-play-state: paused;
+      }
+
+      .photo-fade {
+        transition: opacity 0.25s ease;
+      }
+
+      /* Subtle pulse on sound pad */
+      @keyframes padPulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(0.95);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .pad-hit {
+        animation: padPulse 0.24s ease-out;
+      }
+
+      @keyframes popStamp {
+        0% {
+          opacity: 0;
+          transform: rotate(-18deg) scale(1.55);
+        }
+        100% {
+          opacity: 1;
+          transform: rotate(-8deg) scale(1);
+        }
+      }
+      .dispatch-stamp {
+        transform: rotate(-8deg) scale(1);
+        animation: popStamp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    </style>
   </head>
+  <body class="antialiased selection:bg-selectblue selection:text-ink">
+    <!-- Sticky Single-Line Navbar -->
+    <header
+      class="sticky top-0 z-40 border-b border-ink/10 bg-cream/95 backdrop-blur-md"
+    >
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8"
+      >
+        <a
+          href="#hero"
+          class="flex items-center gap-2 font-display text-lg font-bold tracking-tight text-ink"
+        >
+          <span
+            class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-berry text-xs font-bold text-white shadow-sm"
+            >ASD</span
+          >
+          <span>Ankit Singh Dhami</span>
+        </a>
 
-  <body id="top">
-    <div id="preloader">
-      <div id="loader" class="dots-fade">
-        <div></div>
-        <div></div>
-        <div></div>
+        <nav
+          class="hidden items-center gap-5 text-sm font-medium text-ink/80 md:flex"
+        >
+          <a href="#about" class="transition hover:text-berry">About</a>
+          <a href="#projects" class="transition hover:text-berry">Projects</a>
+          <a href="#skills" class="transition hover:text-berry">Skills</a>
+          <a href="#story" class="transition hover:text-berry">Journey</a>
+          <a href="#beyond" class="transition hover:text-berry">Beyond Code</a>
+          <a href="#certs" class="transition hover:text-berry">Achievements</a>
+        </nav>
+
+        <div class="hidden items-center gap-2.5 md:flex">
+          <button
+            id="openConnectBtnNav"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-full bg-berry px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-berry-deep"
+          >
+            <i data-lucide="send" class="h-3.5 w-3.5"></i>
+            Say Hello
+          </button>
+        </div>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-ink/15 bg-white text-ink md:hidden"
+        >
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
       </div>
-    </div>
 
-    <div id="page" class="s-pagewrap">
-      <header class="s-header">
-        <div class="row s-header__inner">
-          <div class="s-header__block">
-            <div class="s-header__logo">
-              <a class="logo" href="index.html">
-                <img src="images/my-logo.png" alt="Homepage" />
+      <div
+        id="mobileMenu"
+        class="hidden border-t border-ink/10 bg-cream px-4 pb-4 pt-3 md:hidden"
+      >
+        <div class="flex flex-col gap-1.5 text-sm font-medium">
+          <a
+            href="#about"
+            class="mobile-nav-link rounded-md px-3 py-2 hover:bg-cream-dark"
+            >About</a
+          >
+          <a
+            href="#projects"
+            class="mobile-nav-link rounded-md px-3 py-2 hover:bg-cream-dark"
+            >Projects &amp; Agent Lab</a
+          >
+          <a
+            href="#skills"
+            class="mobile-nav-link rounded-md px-3 py-2 hover:bg-cream-dark"
+            >Technical Skills</a
+          >
+          <a
+            href="#story"
+            class="mobile-nav-link rounded-md px-3 py-2 hover:bg-cream-dark"
+            >Journey &amp; Experience</a
+          >
+          <a
+            href="#beyond"
+            class="mobile-nav-link rounded-md px-3 py-2 hover:bg-cream-dark"
+            >Beyond Code</a
+          >
+          <a
+            href="#certs"
+            class="mobile-nav-link rounded-md px-3 py-2 hover:bg-cream-dark"
+            >Certifications</a
+          >
+        </div>
+        <div class="mt-3 flex gap-2">
+          <button
+            id="openConnectBtnMob"
+            type="button"
+            class="flex-1 rounded-full bg-berry px-4 py-2 text-xs font-semibold text-white"
+          >
+            Say Hello
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- SECTION 1: COVER / HERO ("This is me") -->
+      <section id="hero" class="relative overflow-hidden">
+        <div class="grid min-h-[650px] lg:grid-cols-12">
+          <!-- Left Cream Panel -->
+          <div
+            class="paper-cream relative flex flex-col justify-center px-6 py-16 sm:px-10 lg:col-span-7 lg:py-20 lg:pl-14 xl:pl-24"
+          >
+            <div
+              class="halftone-burst pointer-events-none absolute -left-10 top-10 h-32 w-32 opacity-70"
+            ></div>
+
+            <div
+              class="sticky-note mb-6 w-fit -rotate-3 px-4 py-2 font-display text-sm font-bold tracking-wide text-ink"
+            >
+              Hello, World ✦
+            </div>
+
+            <h1 class="relative z-10 leading-[0.94] text-ink">
+              <span
+                class="block font-script text-6xl italic font-bold text-berry sm:text-7xl xl:text-8xl"
+                >This</span
+              >
+              <span
+                class="mt-1 block font-display text-6xl font-bold tracking-tight text-hotpink sm:text-7xl xl:text-8xl"
+                >is me</span
+              >
+            </h1>
+
+            <div class="editor-box mt-7 w-fit bg-white px-5 py-2.5 shadow-sm">
+              <span class="handle handle-tl"></span>
+              <span class="handle handle-tr"></span>
+              <span class="handle handle-bl"></span>
+              <span class="handle handle-br"></span>
+              <p
+                class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+              >
+                Ankit Singh Dhami
+              </p>
+            </div>
+
+            <div class="mt-6 max-w-lg">
+              <p
+                class="select-block text-sm font-medium leading-relaxed sm:text-base"
+              >
+                Software Developer building intelligent AI agents &amp;
+                full-stack apps — Computer Engineering @ DSEU, Taekwondo Red
+                Belt, multi-instrumentalist &amp; curious explorer.
+              </p>
+            </div>
+
+            <div
+              class="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-ink/80"
+            >
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/85 px-3 py-1"
+              >
+                <i data-lucide="cpu" class="h-3.5 w-3.5 text-berry"></i>
+                Agentic AI &amp; Full-Stack
+              </span>
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/85 px-3 py-1"
+              >
+                <i data-lucide="award" class="h-3.5 w-3.5 text-berry"></i>
+                Red Belt Taekwondo
+              </span>
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/85 px-3 py-1"
+              >
+                <i data-lucide="music" class="h-3.5 w-3.5 text-berry"></i>
+                Flute • Guitar • Piano
+              </span>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="/images/Ankit-Singh-Dhami-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full bg-berry px-6 py-3 font-display text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-berry-deep"
+              >
+                Get Resume
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+              <button
+                id="openConnectBtnHero"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-sticky px-5 py-2.5 font-display text-sm font-bold text-ink transition hover:bg-white"
+              >
+                Let's Build Together
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Berry-Pink Panel with Best Matching Portrait (Black Kurta + Berry-Pink Stole!) -->
+          <div
+            class="paper-berry relative flex items-center justify-center px-6 py-12 lg:col-span-5 lg:py-16"
+          >
+            <!-- Subtle background pattern behind portrait -->
+            <img
+              src="/images/design/design1.jpeg"
+              alt=""
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity"
+            />
+            <div
+              class="absolute right-6 top-6 z-20 rotate-6 rounded-full border-2 border-white bg-hotpink px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-widest text-white shadow-md"
+            >
+              Builder • Explorer
+            </div>
+
+            <div
+              class="editor-box-light relative z-10 w-full max-w-sm bg-cream p-2.5 shadow-2xl lg:-ml-20 xl:-ml-28"
+            >
+              <span class="handle handle-tl"></span>
+              <span class="handle handle-tr"></span>
+              <span class="handle handle-bl"></span>
+              <span class="handle handle-br"></span>
+              <div class="relative aspect-[3/4] overflow-hidden bg-berry-deep">
+                <img
+                  id="heroPhotoImg"
+                  src="/images/myPhotos/main1.jpeg"
+                  alt="Ankit Singh Dhami wearing a black kurta with a deep berry-pink stole"
+                  class="photo-fade h-full w-full object-cover object-top"
+                />
+                <div
+                  class="absolute bottom-2.5 right-2.5 flex items-center gap-1 rounded-full bg-ink/80 p-1 backdrop-blur-sm"
+                >
+                  <button
+                    id="heroShotBtn1"
+                    type="button"
+                    class="rounded-full bg-hotpink px-2.5 py-0.5 text-[10px] font-bold text-white transition"
+                  >
+                    Pink Stole
+                  </button>
+                  <button
+                    id="heroShotBtn2"
+                    type="button"
+                    class="rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white/80 transition hover:text-white"
+                  >
+                    Paisley
+                  </button>
+                </div>
+              </div>
+              <div
+                class="mt-2 flex items-center justify-between px-1 text-[11px] font-semibold text-ink/80"
+              >
+                <span>Curious by nature. Creative by mindset.</span>
+                <span
+                  class="rounded bg-berry/10 px-1.5 py-0.5 font-mono text-[10px] text-berry"
+                  >World</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="sticky-note absolute bottom-6 right-6 z-20 rotate-3 px-3 py-1.5 text-xs font-bold text-ink"
+            >
+              DSEU '27 • NSS • NIC 2026
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rolling Y2K Marquee Ticker -->
+      <div
+        class="marquee-wrap overflow-hidden border-y-2 border-ink bg-hotpink py-2.5 text-white"
+      >
+        <div
+          class="marquee-track font-display text-xs font-bold uppercase tracking-widest sm:text-sm"
+        >
+          <span class="mx-6">✦ Agentic AI &amp; LLM Workflows</span>
+          <span class="mx-6">★ Next.js • TypeScript • Node.js</span>
+          <span class="mx-6">♪ Flute • Guitar • Piano</span>
+          <span class="mx-6">◆ Taekwondo Red Belt</span>
+          <span class="mx-6">✿ NSS Volunteer • NIC 2026 Karnataka</span>
+          <span class="mx-6">✦ Technical Lead — RC Innovation Club</span>
+          <span class="mx-6">✦ Agentic AI &amp; LLM Workflows</span>
+          <span class="mx-6">★ Next.js • TypeScript • Node.js</span>
+          <span class="mx-6">♪ Flute • Guitar • Piano</span>
+          <span class="mx-6">◆ Taekwondo Red Belt</span>
+          <span class="mx-6">✿ NSS Volunteer • NIC 2026 Karnataka</span>
+          <span class="mx-6">✦ Technical Lead — RC Innovation Club</span>
+        </div>
+      </div>
+
+      <!-- SECTION 2: "Who Am I?" -->
+      <section
+        id="about"
+        class="paper-berry relative overflow-hidden py-16 text-white sm:py-24"
+      >
+        <!-- Subtle symmetrical mandala pattern -->
+        <img
+          src="/images/design/design2.jpeg"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-luminosity"
+        />
+        <div
+          class="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-6 sm:px-8 lg:grid-cols-12"
+        >
+          <div class="relative lg:col-span-5">
+            <div
+              class="halftone-burst pointer-events-none absolute -bottom-6 -left-6 h-36 w-36 opacity-50"
+            ></div>
+            <div
+              class="pink-tape absolute -top-3 left-1/2 z-20 h-6 w-28 -translate-x-1/2 -rotate-2"
+            ></div>
+            <div class="editor-box-light relative bg-cream/10 p-2.5 shadow-xl">
+              <span class="handle handle-tl"></span>
+              <span class="handle handle-tr"></span>
+              <span class="handle handle-bl"></span>
+              <span class="handle handle-br"></span>
+              <div class="aspect-[3/4] overflow-hidden bg-berry-deep">
+                <img
+                  id="aboutPhotoImg"
+                  src="/images/myPhotos/who.jpeg"
+                  alt="Ankit Singh Dhami in a sunlit green embroidered kurta and paisley shawl"
+                  class="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="relative lg:col-span-7">
+            <div
+              class="mb-4 inline-flex items-center gap-1.5 rounded-full border-2 border-dashed border-hotpink-soft px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-hotpink-soft"
+            >
+              ★ Computer Engineering • Delhi
+            </div>
+
+            <h2 class="leading-[1.0]">
+              <span
+                class="font-script text-5xl italic font-bold text-white sm:text-6xl"
+                >Who</span
+              >
+              <span
+                class="ml-2 font-display text-5xl font-bold tracking-tight text-hotpink-soft sm:text-6xl"
+                >Am I?</span
+              >
+            </h2>
+
+            <div class="mt-7 space-y-5">
+              <p class="select-block text-base leading-relaxed sm:text-lg">
+                I'm <strong>Ankit Singh Dhami</strong> — a software developer
+                focused on building intelligent applications and automation
+                solutions, currently pursuing my Diploma in Computer Engineering
+                at
+                <strong
+                  >Delhi Skill and Entrepreneurship University (DSEU)</strong
+                >. I enjoy working on real-world systems spanning Agentic AI,
+                LLM tool-calling, databases, and human-in-the-loop workflows.
+              </p>
+              <p class="text-sm leading-relaxed text-white/90 sm:text-base">
+                For me, growth isn't limited to a career. I'm passionate about
+                travelling, music, fitness, meeting new people, and experiencing
+                different perspectives. I'm still figuring things out, making
+                mistakes, learning, and creating my own path rather than
+                following a predefined one.
+              </p>
+
+              <div class="editor-box-light mt-6 bg-berry-deep/60 px-6 py-5">
+                <span class="handle handle-tl"></span>
+                <span class="handle handle-tr"></span>
+                <span class="handle handle-bl"></span>
+                <span class="handle handle-br"></span>
+                <p class="font-script text-2xl italic text-white sm:text-3xl">
+                  "Curious by nature. Creative by mindset. Always learning,
+                  building, and exploring."
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
+                <div
+                  class="rounded-lg border border-white/20 bg-white/10 p-3 backdrop-blur-sm"
+                >
+                  <p
+                    class="text-[11px] uppercase tracking-wider text-hotpink-soft"
+                  >
+                    Internships
+                  </p>
+                  <p class="mt-1 font-display text-xl font-bold text-white">
+                    3 Active
+                  </p>
+                </div>
+                <div
+                  class="rounded-lg border border-white/20 bg-white/10 p-3 backdrop-blur-sm"
+                >
+                  <p
+                    class="text-[11px] uppercase tracking-wider text-hotpink-soft"
+                  >
+                    Martial Arts
+                  </p>
+                  <p class="mt-1 font-display text-sm font-bold text-white">
+                    Taekwondo Red Belt
+                  </p>
+                </div>
+                <div
+                  class="rounded-lg border border-white/20 bg-white/10 p-3 backdrop-blur-sm"
+                >
+                  <p
+                    class="text-[11px] uppercase tracking-wider text-hotpink-soft"
+                  >
+                    Music
+                  </p>
+                  <p class="mt-1 font-display text-sm font-bold text-white">
+                    Flute, Guitar, Piano
+                  </p>
+                </div>
+                <div
+                  class="rounded-lg border border-white/20 bg-white/10 p-3 backdrop-blur-sm"
+                >
+                  <p
+                    class="text-[11px] uppercase tracking-wider text-hotpink-soft"
+                  >
+                    Community
+                  </p>
+                  <p class="mt-1 font-display text-sm font-bold text-white">
+                    NSS • NIC 2026
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: "If I Were Three Words" -->
+      <section id="vibe" class="relative overflow-hidden">
+        <div class="paper-cream px-6 pb-10 pt-16 sm:px-8 sm:pt-20">
+          <div
+            class="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-12"
+          >
+            <div class="lg:col-span-7">
+              <div class="pink-tape inline-block -rotate-2 px-6 py-3">
+                <h2 class="leading-none text-white">
+                  <span
+                    class="font-script text-3xl italic font-bold sm:text-4xl"
+                    >If I Were</span
+                  >
+                  <span
+                    class="ml-2 font-display text-3xl font-bold tracking-tight sm:text-4xl"
+                    >Three Words</span
+                  >
+                </h2>
+              </div>
+              <p
+                class="mt-5 max-w-lg text-sm leading-relaxed text-ink/80 sm:text-base"
+              >
+                Equal parts systems engineer, stage volunteer, martial artist,
+                and someone who will definitely climb a tree just for the joy of
+                the photo.
+              </p>
+            </div>
+            <div class="relative lg:col-span-5">
+              <div
+                class="halftone-burst pointer-events-none absolute -right-5 -top-5 h-28 w-28 opacity-75"
+              ></div>
+              <button
+                type="button"
+                data-gallery-idx="1"
+                class="gallery-trigger editor-box group relative block w-full bg-white p-2 text-left shadow-md transition hover:-translate-y-1"
+              >
+                <span class="handle handle-tl"></span>
+                <span class="handle handle-tr"></span>
+                <span class="handle handle-bl"></span>
+                <span class="handle handle-br"></span>
+                <div class="aspect-[4/3] overflow-hidden">
+                  <img
+                    id="funPhotoImg"
+                    src="/images/myPhotos/climbing.jpeg"
+                    alt="Ankit smiling while playfully climbing a tree trunk in a white hoodie"
+                    class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div
+                  class="mt-2 flex items-center justify-between px-1 text-[11px] font-semibold text-ink/70"
+                >
+                  <span>Never taking life too seriously</span>
+                  <span class="text-berry">Click to zoom ↗</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="paper-berry relative overflow-hidden px-6 py-14 sm:px-8 sm:py-16"
+        >
+          <!-- Subtle roses & skulls pattern -->
+          <img
+            src="/images/design/design3.jpeg"
+            alt=""
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-luminosity"
+          />
+          <div
+            class="relative z-10 mx-auto grid max-w-6xl gap-6 md:grid-cols-3"
+          >
+            <div
+              class="tilt-card relative rounded-xl border-2 border-white/25 bg-white/10 p-6 backdrop-blur-sm"
+            >
+              <div
+                class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-hotpink-soft bg-hotpink text-white"
+              >
+                <i data-lucide="compass" class="h-5 w-5"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white">
+                Curious
+              </h3>
+              <p class="select-block mt-3 text-sm leading-relaxed">
+                Always stepping outside my comfort zone — whether picking up
+                Agentic AI, learning a new instrument, or meeting new people
+                across India.
+              </p>
+            </div>
+
+            <div
+              class="tilt-card relative rounded-xl border-2 border-white/25 bg-white/10 p-6 backdrop-blur-sm"
+            >
+              <div
+                class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-hotpink-soft bg-hotpink text-white"
+              >
+                <i data-lucide="terminal" class="h-5 w-5"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white">
+                Builder
+              </h3>
+              <p class="select-block mt-3 text-sm leading-relaxed">
+                I like turning ideas into working systems — from automated
+                invoice reconciliation pipelines to interactive 3D campus maps.
+              </p>
+            </div>
+
+            <div
+              class="tilt-card relative rounded-xl border-2 border-white/25 bg-white/10 p-6 backdrop-blur-sm"
+            >
+              <div
+                class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-hotpink-soft bg-hotpink text-white"
+              >
+                <i data-lucide="flame" class="h-5 w-5"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white">
+                Disciplined
+              </h3>
+              <p class="select-block mt-3 text-sm leading-relaxed">
+                Shaped by Taekwondo training, live fest operations, and leading
+                student dev teams under real deadlines.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: PROJECTS + INTERACTIVE AUTOVERIFY AI GUARDRAIL SIMULATOR -->
+      <section
+        id="projects"
+        class="paper-cream border-b border-ink/10 py-16 sm:py-24"
+      >
+        <div class="mx-auto max-w-6xl px-6 sm:px-8">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span class="font-script text-3xl italic font-bold text-berry"
+                >Selected Work</span
+              >
+              <h2
+                class="font-display text-4xl font-bold tracking-tight text-ink"
+              >
+                Projects &amp; AI Lab
+              </h2>
+            </div>
+
+            <div
+              class="flex flex-wrap gap-1.5 rounded-full border border-ink/15 bg-white p-1"
+              role="tablist"
+              aria-label="Filter projects"
+            >
+              <button
+                type="button"
+                data-proj-filter="all"
+                class="proj-tab rounded-full bg-berry px-3.5 py-1.5 text-xs font-bold text-white transition"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                data-proj-filter="ai"
+                class="proj-tab rounded-full px-3.5 py-1.5 text-xs font-bold text-ink/70 transition hover:text-berry"
+              >
+                Agentic AI
+              </button>
+              <button
+                type="button"
+                data-proj-filter="platform"
+                class="proj-tab rounded-full px-3.5 py-1.5 text-xs font-bold text-ink/70 transition hover:text-berry"
+              >
+                3D &amp; Full-Stack
+              </button>
+            </div>
+          </div>
+
+          <div id="projectsGrid" class="mt-8 grid gap-6 lg:grid-cols-3"></div>
+
+          <!-- Signature Interactive Widget: AutoVerify AI Guardrail Simulator -->
+          <div
+            class="mt-10 overflow-hidden rounded-2xl border-2 border-ink bg-white shadow-xl"
+          >
+            <div class="grid lg:grid-cols-12">
+              <div class="p-6 sm:p-8 lg:col-span-6">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="sticky-note inline-block -rotate-2 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink"
+                    >Live Concept Demo</span
+                  >
+                  <span
+                    class="rounded-full bg-berry/10 px-2.5 py-0.5 text-[11px] font-bold text-berry"
+                    >AutoVerify AI</span
+                  >
+                </div>
+                <h3 class="mt-3 font-display text-2xl font-bold text-ink">
+                  Test the HITL Guardrail Rule
+                </h3>
+                <p class="mt-1.5 text-sm text-ink/75">
+                  Slide the vendor invoice amount against a ₹10,000 MySQL
+                  purchase order to see how threshold-based human-in-the-loop
+                  routing decides.
+                </p>
+
+                <div class="mt-6 space-y-4">
+                  <div
+                    class="flex items-center justify-between text-xs font-bold"
+                  >
+                    <span class="text-ink/70">Purchase Order (DB Record)</span>
+                    <span class="font-mono text-ink">₹10,000</span>
+                  </div>
+                  <div>
+                    <div
+                      class="mb-1.5 flex items-center justify-between text-xs font-bold"
+                    >
+                      <label for="invoiceSlider" class="text-ink/80"
+                        >Extracted PDF Invoice Total</label
+                      >
+                      <span
+                        id="invoiceValueLabel"
+                        class="rounded bg-selectblue px-2 py-0.5 font-mono text-ink"
+                        >₹10,000</span
+                      >
+                    </div>
+                    <input
+                      id="invoiceSlider"
+                      type="range"
+                      min="9200"
+                      max="12500"
+                      step="50"
+                      value="10000"
+                      class="w-full accent-berry"
+                    />
+                    <div
+                      class="mt-1 flex justify-between text-[10px] font-medium text-ink/50"
+                    >
+                      <span>₹9,200</span>
+                      <span>Threshold: ±₹200 (2%)</span>
+                      <span>₹12,500</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <button
+                      type="button"
+                      data-preset="10000"
+                      class="preset-inv rounded-full border border-ink/20 bg-cream px-3 py-1 text-xs font-semibold hover:border-berry"
+                    >
+                      Exact Match
+                    </button>
+                    <button
+                      type="button"
+                      data-preset="10150"
+                      class="preset-inv rounded-full border border-ink/20 bg-cream px-3 py-1 text-xs font-semibold hover:border-berry"
+                    >
+                      Minor ₹150 Diff
+                    </button>
+                    <button
+                      type="button"
+                      data-preset="11400"
+                      class="preset-inv rounded-full border border-ink/20 bg-cream px-3 py-1 text-xs font-semibold hover:border-berry"
+                    >
+                      Overcharge Alert
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="paper-berry relative flex flex-col justify-between overflow-hidden p-6 text-white sm:p-8 lg:col-span-6"
+              >
+                <!-- Subtle roses & skulls pattern -->
+                <img
+                  src="/images/design/design4.jpeg"
+                  alt=""
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-luminosity"
+                />
+                <div class="relative z-10 flex items-center justify-between">
+                  <span
+                    class="text-[11px] font-bold uppercase tracking-widest text-hotpink-soft"
+                    >Agent Decision</span
+                  >
+                  <span
+                    id="agentStatusBadge"
+                    class="rounded-full bg-emerald-400 px-3.5 py-1 font-mono text-xs font-bold text-ink"
+                    >AUTO_APPROVED</span
+                  >
+                </div>
+                <pre
+                  id="agentJsonOutput"
+                  class="relative z-10 mt-4 overflow-x-auto rounded-xl border border-white/20 bg-ink/85 p-4 font-mono text-xs leading-relaxed text-emerald-300"
+                ></pre>
+                <p
+                  id="agentNote"
+                  class="relative z-10 mt-4 text-xs text-white/90"
+                ></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: TECHNICAL SKILLS MATRIX -->
+      <section
+        id="skills"
+        class="paper-cream relative overflow-hidden py-16 sm:py-24"
+      >
+        <!-- Subtle stained-glass mandala texture -->
+        <img
+          src="/images/design/design1.jpeg"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-10 mix-blend-luminosity"
+        />
+        <div class="relative z-10 mx-auto max-w-6xl px-6 sm:px-8">
+          <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span class="font-script text-3xl italic font-bold text-berry"
+                >Toolbox</span
+              >
+              <h2
+                class="font-display text-4xl font-bold tracking-tight text-ink"
+              >
+                Technical Skills
+              </h2>
+            </div>
+            <p
+              class="select-block max-w-sm text-xs font-medium leading-relaxed sm:text-sm"
+            >
+              Spanning frontend craft, scalable APIs, relational/NoSQL
+              databases, and LLM tool-calling workflows.
+            </p>
+          </div>
+
+          <div
+            id="skillsGrid"
+            class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          ></div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: MY STORY & EXPERIENCE TIMELINE -->
+      <section
+        id="story"
+        class="paper-berry relative overflow-hidden py-16 text-white sm:py-24"
+      >
+        <!-- Subtle red swirling mandala pattern -->
+        <img
+          src="/images/design/design2.jpeg"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity"
+        />
+        <div class="relative z-10 mx-auto max-w-6xl px-6 sm:px-8">
+          <div class="mb-12 flex justify-center">
+            <div class="editor-box-light bg-berry-deep/60 px-8 py-3 shadow-md">
+              <span class="handle handle-tl"></span>
+              <span class="handle handle-tr"></span>
+              <span class="handle handle-bl"></span>
+              <span class="handle handle-br"></span>
+              <h2 class="text-center leading-none">
+                <span
+                  class="font-script text-4xl italic font-bold text-white sm:text-5xl"
+                  >My</span
+                >
+                <span
+                  class="ml-2 font-display text-4xl font-bold tracking-tight text-hotpink-soft sm:text-5xl"
+                  >Journey</span
+                >
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <article
+              class="tilt-card rounded-xl border-2 border-white/25 bg-white/10 p-5 backdrop-blur-sm"
+            >
+              <div
+                class="pink-tape -mt-8 mb-4 inline-block -rotate-2 px-4 py-1 font-display text-xs font-bold text-white"
+              >
+                Dec 2026 – Present
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">
+                AI Web Development Intern
+              </h3>
+              <p
+                class="text-xs font-semibold uppercase tracking-wide text-hotpink-soft"
+              >
+                InAmigos Foundation (IAF) • Remote
+              </p>
+              <p class="mt-2.5 text-sm leading-relaxed text-white/85">
+                Contributing to AI-driven web development using JavaScript,
+                TypeScript, React.js, Next.js, Node.js, and Express.js for
+                practical problem-solving.
+              </p>
+            </article>
+
+            <article
+              class="tilt-card rounded-xl border-2 border-white/25 bg-white/10 p-5 backdrop-blur-sm"
+            >
+              <div
+                class="pink-tape -mt-8 mb-4 inline-block rotate-1 px-4 py-1 font-display text-xs font-bold text-white"
+              >
+                Dec 2026 – Present
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">
+                AI &amp; ML Intern
+              </h3>
+              <p
+                class="text-xs font-semibold uppercase tracking-wide text-hotpink-soft"
+              >
+                Torodo • 45-Day Virtual
+              </p>
+              <p class="mt-2.5 text-sm leading-relaxed text-white/85">
+                Applied model development covering data preprocessing, feature
+                engineering, model training, performance evaluation, and
+                iterative accuracy improvements.
+              </p>
+            </article>
+
+            <article
+              class="tilt-card rounded-xl border-2 border-white/25 bg-white/10 p-5 backdrop-blur-sm"
+            >
+              <div
+                class="pink-tape -mt-8 mb-4 inline-block -rotate-1 px-4 py-1 font-display text-xs font-bold text-white"
+              >
+                Dec 2026 – Present
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">
+                Full Stack Development Intern
+              </h3>
+              <p
+                class="text-xs font-semibold uppercase tracking-wide text-hotpink-soft"
+              >
+                45-Day Virtual Internship
+              </p>
+              <p class="mt-2.5 text-sm leading-relaxed text-white/85">
+                Building responsive frontends and scalable backends with API
+                integration, database management, debugging, and clean modern
+                JavaScript workflows.
+              </p>
+            </article>
+
+            <article
+              class="tilt-card rounded-xl border-2 border-white/25 bg-white/10 p-5 backdrop-blur-sm"
+            >
+              <div
+                class="pink-tape -mt-8 mb-4 inline-block rotate-2 px-4 py-1 font-display text-xs font-bold text-white"
+              >
+                Jan 2025 – Present
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">
+                Technical Team Head / Lead
+              </h3>
+              <p
+                class="text-xs font-semibold uppercase tracking-wide text-hotpink-soft"
+              >
+                RC Innovation Club, DSEU
+              </p>
+              <p class="mt-2.5 text-sm leading-relaxed text-white/85">
+                Leading the technical team, guiding ideation of real-world
+                projects, hosting live HTML/CSS/JS sessions for juniors, and
+                coordinating college fest events.
+              </p>
+            </article>
+
+            <article
+              class="tilt-card rounded-xl border-2 border-white/25 bg-white/10 p-5 backdrop-blur-sm"
+            >
+              <div
+                class="pink-tape -mt-8 mb-4 inline-block -rotate-1 px-4 py-1 font-display text-xs font-bold text-white"
+              >
+                Oct 2024 – Present
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">
+                NSS Volunteer
+              </h3>
+              <p
+                class="text-xs font-semibold uppercase tracking-wide text-hotpink-soft"
+              >
+                National Service Scheme • Delhi
+              </p>
+              <p class="mt-2.5 text-sm leading-relaxed text-white/85">
+                Community development and youth empowerment. Represented Delhi
+                at the National Integration Camp (NIC) 2026 in Hassan,
+                Karnataka.
+              </p>
+            </article>
+
+            <article
+              class="tilt-card rounded-xl border-2 border-sticky bg-white/15 p-5 backdrop-blur-sm"
+            >
+              <div
+                class="sticky-note -mt-8 mb-4 inline-block rotate-1 px-3 py-1 font-display text-xs font-bold text-ink"
+              >
+                Apr 2026 &amp; Education
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">
+                K-Dream Stage &amp; DSEU
+              </h3>
+              <p
+                class="text-xs font-semibold uppercase tracking-wide text-hotpink-soft"
+              >
+                Korean Cultural Centre India • DSEU
+              </p>
+              <p class="mt-2.5 text-sm leading-relaxed text-white/90">
+                Volunteered at the All India K-POP Grand Championship (K-Dream
+                Stage). Pursuing Diploma in Computer Engineering at DSEU (Aug
+                2024 – Apr 2027); Matriculation 2024, Rajkiya Sarvodaya Bal
+                Vidyalaya, Dallupura, Delhi.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: BEYOND CODE — POLAROID GALLERY + MINI SOUND CORNER -->
+      <section
+        id="beyond"
+        class="paper-cream relative overflow-hidden py-16 sm:py-24"
+      >
+        <div
+          class="halftone-burst pointer-events-none absolute -left-10 top-12 h-36 w-36 opacity-50"
+        ></div>
+        <div class="relative z-10 mx-auto max-w-6xl px-6 sm:px-8">
+          <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span class="font-script text-3xl italic font-bold text-berry"
+                >Off the Keyboard</span
+              >
+              <h2
+                class="font-display text-4xl font-bold tracking-tight text-ink"
+              >
+                Beyond Code
+              </h2>
+            </div>
+            <p
+              class="select-block max-w-sm text-xs font-medium leading-relaxed sm:text-sm"
+            >
+              Travelling, Taekwondo, music, culture &amp; candid memories. Tap
+              any Polaroid to view full-size.
+            </p>
+          </div>
+
+          <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Polaroid 1: Karnataka / NIC 2026 Temple -->
+            <button
+              type="button"
+              data-gallery-idx="0"
+              class="gallery-trigger tilt-card relative -rotate-2 rounded-sm bg-white p-3 pb-5 text-left shadow-lg"
+            >
+              <span
+                class="washi-tape absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 rotate-2"
+              ></span>
+              <div class="aspect-[3/4] overflow-hidden bg-cream-dark">
+                <img
+                  src="/images/myPhotos/karnataka.jpeg"
+                  alt="Ankit sitting in front of a golden South Indian temple gopuram in Karnataka"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <p class="mt-3 font-script text-base italic font-bold text-ink">
+                NIC 2026 • Karnataka
+              </p>
+              <p class="text-[11px] text-ink/60">
+                Representing Delhi &amp; travelling
+              </p>
+            </button>
+
+            <!-- Polaroid 2: Playful Tree Photo -->
+            <button
+              type="button"
+              data-gallery-idx="1"
+              class="gallery-trigger tilt-card relative rotate-2 rounded-sm bg-white p-3 pb-5 text-left shadow-lg sm:mt-5"
+            >
+              <span
+                class="pink-tape absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-1"
+              ></span>
+              <div class="aspect-[3/4] overflow-hidden bg-cream-dark">
+                <img
+                  src="/images/myPhotos/climbing.jpeg"
+                  alt="Ankit smiling while playfully climbing a tree"
+                  class="h-full w-full object-cover object-top"
+                />
+              </div>
+              <p class="mt-3 font-script text-base italic font-bold text-ink">
+                Pure curiosity
+              </p>
+              <p class="text-[11px] text-ink/60">Always exploring</p>
+            </button>
+
+            <!-- Polaroid 3: Paisley Shawl Portrait -->
+            <button
+              type="button"
+              data-gallery-idx="2"
+              class="gallery-trigger tilt-card relative -rotate-1 rounded-sm bg-white p-3 pb-5 text-left shadow-lg"
+            >
+              <span
+                class="washi-tape absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-2"
+              ></span>
+              <div class="aspect-[3/4] overflow-hidden bg-cream-dark">
+                <img
+                  src="/images/myPhotos/culture.jpeg"
+                  alt="Ankit in a black kurta draped with a paisley shawl and white sash"
+                  class="h-full w-full object-cover object-top"
+                />
+              </div>
+              <p class="mt-3 font-script text-base italic font-bold text-ink">
+                Culture &amp; nights
+              </p>
+              <p class="text-[11px] text-ink/60">
+                Festivals &amp; stage energy
+              </p>
+            </button>
+
+            <!-- Interactive Sound & Taekwondo Card -->
+            <div class="relative flex flex-col justify-between gap-4 sm:mt-5">
+              <div
+                class="rounded-xl border-2 border-ink bg-white p-5 shadow-lg"
+              >
+                <div class="flex items-center justify-between">
+                  <span
+                    class="rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
+                    >Red Belt</span
+                  >
+                  <i data-lucide="shield" class="h-5 w-5 text-red-600"></i>
+                </div>
+                <h3 class="mt-2 font-display text-lg font-bold text-ink">
+                  Taekwondo
+                </h3>
+                <p class="mt-1 text-xs leading-relaxed text-ink/70">
+                  Fitness, focus, balance, and discipline — carried straight
+                  from the mat into engineering.
+                </p>
+              </div>
+
+              <div
+                class="paper-berry rounded-xl border-2 border-ink p-5 text-white shadow-lg"
+              >
+                <p
+                  class="text-[10px] font-bold uppercase tracking-widest text-hotpink-soft"
+                >
+                  Play a Quick Note ♪
+                </p>
+                <h3 class="mt-1 font-display text-lg font-bold">
+                  My 3 Instruments
+                </h3>
+                <div class="mt-3 grid grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    data-inst="flute"
+                    class="inst-btn rounded-lg border border-white/30 bg-white/15 py-2 text-xs font-bold transition hover:bg-hotpink"
+                  >
+                    Flute
+                  </button>
+                  <button
+                    type="button"
+                    data-inst="guitar"
+                    class="inst-btn rounded-lg border border-white/30 bg-white/15 py-2 text-xs font-bold transition hover:bg-hotpink"
+                  >
+                    Guitar
+                  </button>
+                  <button
+                    type="button"
+                    data-inst="piano"
+                    class="inst-btn rounded-lg border border-white/30 bg-white/15 py-2 text-xs font-bold transition hover:bg-hotpink"
+                  >
+                    Piano
+                  </button>
+                </div>
+                <p id="instFeedback" class="mt-2.5 text-[11px] text-white/80">
+                  Tap an instrument to hear a soft chime.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: CERTIFICATIONS & ACHIEVEMENTS (Sticky Notes) -->
+      <section
+        id="certs"
+        class="paper-cream border-t border-ink/10 py-16 sm:py-24"
+      >
+        <div class="mx-auto max-w-6xl px-6 sm:px-8">
+          <div class="text-center">
+            <span class="font-script text-3xl italic font-bold text-berry"
+              >Milestones</span
+            >
+            <h2
+              class="mt-1 font-display text-4xl font-bold tracking-tight text-ink"
+            >
+              Certifications &amp; Achievements
+            </h2>
+          </div>
+
+          <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="sticky-note tilt-card -rotate-1 rounded-sm p-6">
+              <p
+                class="text-[11px] font-bold uppercase tracking-widest text-berry"
+              >
+                Nov 2026 • National
+              </p>
+              <h3 class="mt-2 font-display text-lg font-bold text-ink">
+                NIC 2026 Participant
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-ink/80">
+                National Integration Camp — Ministry of Youth Affairs &amp;
+                Sports, Govt. of India (Hassan, Karnataka).
+              </p>
+            </div>
+
+            <div
+              class="tilt-card rotate-1 rounded-sm bg-[#ffd6e6] p-6 shadow-md"
+            >
+              <p
+                class="text-[11px] font-bold uppercase tracking-widest text-berry"
+              >
+                Sep 2026 • Simplilearn
+              </p>
+              <h3 class="mt-2 font-display text-lg font-bold text-ink">
+                Intro to Artificial Intelligence
+              </h3>
+              <p class="mt-2 font-mono text-[11px] text-ink/70">
+                Credential ID: 10694810
+              </p>
+            </div>
+
+            <div class="sticky-note tilt-card rotate-1 rounded-sm p-6">
+              <p
+                class="text-[11px] font-bold uppercase tracking-widest text-berry"
+              >
+                Sep 2026 • Simplilearn
+              </p>
+              <h3 class="mt-2 font-display text-lg font-bold text-ink">
+                Full-Stack Dev 101
+              </h3>
+              <p class="mt-2 font-mono text-[11px] text-ink/70">
+                Credential ID: 10694379
+              </p>
+            </div>
+
+            <div
+              class="tilt-card -rotate-1 rounded-sm bg-selectblue p-6 shadow-md"
+            >
+              <p
+                class="text-[11px] font-bold uppercase tracking-widest text-blue-800"
+              >
+                Sep 2026 • Simplilearn
+              </p>
+              <h3 class="mt-2 font-display text-lg font-bold text-ink">
+                AWS Services Fundamentals
+              </h3>
+              <p class="mt-2 font-mono text-[11px] text-ink/70">
+                Credential ID: 10724426
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: CLOSING / "Thank You" -->
+      <footer class="relative overflow-hidden border-t border-ink/10">
+        <div class="grid lg:grid-cols-12">
+          <div
+            class="paper-berry relative flex items-center justify-center overflow-hidden px-6 py-12 lg:col-span-5"
+          >
+            <!-- Subtle floral pattern behind closing portrait -->
+            <img
+              src="/images/design/design4.jpeg"
+              alt=""
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity"
+            />
+            <div
+              class="editor-box-light relative z-10 w-full max-w-xs -rotate-1 bg-white p-2.5 shadow-2xl"
+            >
+              <span class="handle handle-tl"></span>
+              <span class="handle handle-tr"></span>
+              <span class="handle handle-bl"></span>
+              <span class="handle handle-br"></span>
+              <div class="aspect-[3/4] overflow-hidden bg-berry">
+                <img
+                  id="footerPhotoImg"
+                  src="/images/myPhotos/last.jpeg"
+                  alt="Ankit Singh Dhami looking over his shoulder in a black kurta"
+                  class="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="paper-cream flex flex-col justify-center px-6 py-16 sm:px-10 lg:col-span-7 lg:pl-16"
+          >
+            <div
+              class="sticky-note mb-5 w-fit -rotate-2 px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink"
+            >
+              Let's Connect ✦
+            </div>
+
+            <h2 class="leading-none">
+              <span
+                class="font-script text-6xl italic font-bold text-berry sm:text-7xl"
+                >T</span
+              ><span
+                class="font-display text-5xl font-bold tracking-tight text-hotpink sm:text-6xl"
+                >hank You</span
+              >
+            </h2>
+
+            <div class="editor-box mt-6 w-fit bg-white px-5 py-2 shadow-sm">
+              <span class="handle handle-tl"></span>
+              <span class="handle handle-tr"></span>
+              <span class="handle handle-bl"></span>
+              <span class="handle handle-br"></span>
+              <p class="font-display text-xl font-bold text-ink sm:text-2xl">
+                Ankit Singh Dhami
+              </p>
+            </div>
+
+            <div class="mt-6 max-w-md">
+              <p
+                class="select-block text-sm font-medium leading-relaxed sm:text-base"
+              >
+                This isn't the end of the story. It's just the introduction.
+              </p>
+            </div>
+
+            <div class="mt-7 flex flex-wrap gap-3">
+              <button
+                id="copyEmailBtn"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-full bg-berry px-5 py-2.5 font-display text-xs font-bold text-white shadow-md transition hover:bg-berry-deep"
+              >
+                <i data-lucide="mail" class="h-4 w-4"></i>
+                ankitsinghdhami32@gmail.com
+              </button>
+              <a
+                href="tel:+918595146629"
+                class="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-4 py-2 text-xs font-bold text-ink transition hover:border-berry hover:text-berry"
+              >
+                <i data-lucide="phone" class="h-3.5 w-3.5"></i>
+                +91 8595146629
               </a>
             </div>
 
-            <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
-          </div>
-
-          <nav class="s-header__nav">
-            <ul class="s-header__menu-links">
-              <li class="current">
-                <a class="smoothscroll" href="#intro">Intro</a>
-              </li>
-              <li><a class="smoothscroll" href="#about">About</a></li>
-              <li><a class="smoothscroll" href="#works">Works</a></li>
-              <li><a class="smoothscroll" href="#footer">Contact</a></li>
-            </ul>
-          </nav>
-        </div>
-      </header>
-
-      <section id="intro" class="s-intro target-section">
-        <div class="row s-intro__content width-sixteen-col">
-          <div class="column lg-12 s-intro__content-inner grid-block grid-16">
-            <div class="s-intro__content-text">
-              <div class="s-intro__content-pretitle text-pretitle">Hello</div>
-              <h1 class="s-intro__content-title">
-                I'm Ankit Singh Dhami <br />
-                a Full Stack Web Developer <br />
-                based in Delhi, India.
-              </h1>
-
-              <div class="s-intro__content-btns">
-                <a class="smoothscroll btn" href="#about">More About Me</a>
-                <a class="smoothscroll btn btn--stroke" href="#footer"
-                  >Get In Touch</a
-                >
-              </div>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <a
+                href="https://github.com/Ankit-Singh-Dhami"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full border border-ink/25 bg-white px-3.5 py-1.5 text-xs font-bold text-ink hover:border-berry hover:text-berry"
+              >
+                GitHub <i data-lucide="external-link" class="h-3 w-3"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/ankit-singh-dhami-411191341/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full border border-ink/25 bg-white px-3.5 py-1.5 text-xs font-bold text-ink hover:border-berry hover:text-berry"
+              >
+                LinkedIn <i data-lucide="external-link" class="h-3 w-3"></i>
+              </a>
+              <a
+                href="https://asd-portfolio.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full border border-ink/25 bg-white px-3.5 py-1.5 text-xs font-bold text-ink hover:border-berry hover:text-berry"
+              >
+                asd-portfolio.vercel.app
+                <i data-lucide="external-link" class="h-3 w-3"></i>
+              </a>
             </div>
+
+            <p class="mt-8 text-xs text-ink/55">
+              Dallupura, Delhi • English &amp; Hindi • Crafted with a Y2K
+              Minimalist Scrapbook aesthetic
+            </p>
           </div>
         </div>
+      </footer>
+    </main>
 
-        <ul class="s-intro__social social-list">
-          <li>
-            <a href="https://github.com/Ankit-Singh-Dhami" target="_blank">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                style="fill: rgba(0, 0, 0, 1)"
-              >
-                <path
-                  d="M12 .5C5.73.5.75 5.48.75 11.75c0 5.02 3.26 9.27 7.79 10.77.57.11.78-.25.78-.56 0-.28-.01-1.03-.02-2.02-3.17.69-3.84-1.53-3.84-1.53-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.53-.29-5.19-1.26-5.19-5.61 0-1.24.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 2.86-.39c.97 0 1.95.13 2.86.39 2.18-1.48 3.13-1.17 3.13-1.17.62 1.57.23 2.73.11 3.02.73.8 1.17 1.82 1.17 3.06 0 4.36-2.67 5.31-5.21 5.59.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.13 0 .31.2.67.79.56 4.52-1.5 7.78-5.75 7.78-10.77C23.25 5.48 18.27.5 12 .5z"
-                />
-              </svg>
-              <span class="u-screen-reader-text">GitHub</span>
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="https://www.linkedin.com/in/ankit-singh-dhami-411191341/"
-              target="_blank"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                style="fill: rgba(0, 0, 0, 1)"
-              >
-                <path
-                  d="M4.98 3.5C4.98 4.88 3.86 6 2.49 6S0 4.88 0 3.5 1.12 1 2.49 1s2.49 1.12 2.49 2.5zM.22 8.98h4.54V24H.22V8.98zM8.56 8.98h4.35v2.05h.06c.61-1.15 2.09-2.35 4.29-2.35 4.59 0 5.44 3.02 5.44 6.95V24h-4.54v-7.47c0-1.78-.03-4.08-2.49-4.08-2.49 0-2.87 1.94-2.87 3.95V24H8.56V8.98z"
-                />
-              </svg>
-              <span class="u-screen-reader-text">LinkedIn</span>
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="https://www.instagram.com/ankit_singh_dhami_369/"
-              target="_blank"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                style="fill: rgba(0, 0, 0, 1)"
-              >
-                <path
-                  d="M7.75 2C4.57 2 2 4.57 2 7.75v8.5C2 19.43 4.57 22 7.75 22h8.5C19.43 22 22 19.43 22 16.25v-8.5C22 4.57 19.43 2 16.25 2h-8.5zm0 2h8.5C18.01 4 20 5.99 20 7.75v8.5c0 1.76-1.99 3.75-3.75 3.75h-8.5C5.99 20 4 18.01 4 16.25v-8.5C4 5.99 5.99 4 7.75 4z"
-                />
-                <path
-                  d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"
-                />
-                <circle cx="17.5" cy="6.5" r="1.5" />
-              </svg>
-              <span class="u-screen-reader-text">Instagram</span>
-            </a>
-          </li>
-        </ul>
-
-        <!-- end s-intro__social -->
-
-        <div class="s-intro__content-media">
+    <!-- MODAL: Lightbox Viewer -->
+    <div
+      id="lightboxModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo lightbox"
+    >
+      <div
+        class="relative w-full max-w-2xl rounded-md bg-white p-3 pb-5 shadow-2xl"
+      >
+        <button
+          id="closeLightboxBtn"
+          type="button"
+          aria-label="Close photo viewer"
+          class="absolute -right-3 -top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-berry text-white shadow-lg hover:bg-berry-deep"
+        >
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+        <div
+          class="flex max-h-[68vh] items-center justify-center overflow-hidden bg-ink"
+        >
           <img
-            src="images/intro-bg.jpg"
-            srcset="images/intro-bg.jpg 1x, images/intro-bg.jpg 2x"
+            id="lightboxImg"
+            src=""
             alt=""
+            class="max-h-[68vh] w-auto object-contain"
           />
         </div>
-        <!-- s-intro__content-media -->
-
-        <div class="s-intro__btn-download">
-          <a class="btn btn--stroke" href="images/ankit_resume.pdf" download
-            >Get My CV</a
-          >
-        </div>
-        <!-- end s-intro__btn-download -->
-
-        <div class="s-intro__scroll-down">
-          <a href="#about" class="smoothscroll">
-            <div class="scroll-icon">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                style="fill: rgba(0, 0, 0, 1)"
-              >
-                >
-                <path
-                  d="M11.178 19.569a.998.998 0 0 0 1.644 0l9-13A.999.999 0 0 0 21 5H3a1.002 1.002 0 0 0-.822 1.569l9 13z"
-                ></path>
-              </svg>
-            </div>
-            <span class="scroll-text u-screen-reader-text">Scroll Down</span>
-          </a>
-        </div>
-      </section>
-
-      <section id="about" class="s-about target-section">
-        <div class="row s-about__content">
-          <div class="column xl-12">
-            <div class="section-header" data-num="01">
-              <h2 class="text-display-title">About Me.</h2>
-            </div>
-
-            <p class="attention-getter">
-              Hi, I’m Ankit Singh Dhami. I love coding and bringing ideas to
-              life—turning concepts into real, working applications that solve
-              problems and create value. Every new challenge in development
-              motivates me to push my limits and keeps me learning continuously.
-            </p>
-
-            <p class="attention-getter">
-              Beyond coding, I’m passionate about life itself. I enjoy exploring
-              new experiences, embracing challenges, and discovering
-              opportunities to grow. Learning new things, experimenting
-              creatively, and finding ways to make life meaningful and exciting
-              drive me every day.
-            </p>
-
-            <div class="grid-list-items s-about__blocks">
-              <div class="grid-list-items__item s-about__block">
-                <h4 class="s-about__block-title">Experience</h4>
-                <ul class="s-about__list">
-                  <li>
-                    Innovation Club
-                    <span>Technical Team Head</span>
-                  </li>
-                  <li>
-                    Online Frontend Teaching
-                    <span>Instructor</span>
-                  </li>
-                  <li>
-                    College Fest Coordinator
-                    <span>Event Organizer</span>
-                  </li>
-                </ul>
-              </div>
-              <!--end s-about__block -->
-
-              <div class="grid-list-items__item s-about__block">
-                <h4 class="s-about__block-title">Achievements</h4>
-                <ul class="s-about__list">
-                  <li>
-                    <a href="#0">
-                      Led Innovation Projects
-                      <span>Designed & implemented creative solutions</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#0">
-                      Online Teaching
-                      <span>Guided peers in HTML, CSS & JavaScript</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#0">
-                      College Fest Coordination
-                      <span>Managed events & teams efficiently</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <!--end s-about__block -->
-
-              <div class="grid-list-items__item s-about__block">
-                <h4 class="s-about__block-title">Skills</h4>
-                <ul class="s-about__list">
-                  <li>
-                    Frontend Development
-                    <span>HTML, CSS, React.js, Next.js</span>
-                  </li>
-                  <li>
-                    Backend Development
-                    <span>Node.js, Express.js</span>
-                  </li>
-                  <li>
-                    Database Management
-                    <span>MongoDB, MySQL, Firebase</span>
-                  </li>
-                  <li>
-                    Programming Languages
-                    <span>JavaScript, TypeScript, C, C++</span>
-                  </li>
-
-                  <li>
-                    Version Control
-                    <span>Git, GitHub</span>
-                  </li>
-                </ul>
-              </div>
-              <!--end s-about__block -->
-            </div>
-            <!-- grid-list-items -->
+        <div class="mt-3 flex items-center justify-between gap-4 px-1">
+          <div>
+            <p
+              id="lightboxTitle"
+              class="font-script text-xl italic font-bold text-ink"
+            ></p>
+            <p id="lightboxCaption" class="text-xs text-ink/65"></p>
           </div>
-          <!--end column -->
-        </div>
-        <!--end s-about__content -->
-      </section>
-      <!-- end s-about -->
-
-      <!-- # works
-        ================================================== -->
-      <section id="works" class="s-works target-section">
-        <div class="row">
-          <div class="column xl-12">
-            <div class="section-header" data-num="02">
-              <h2 class="text-display-title">Selected Works.</h2>
-            </div>
-            <!-- end section-header -->
-          </div>
-        </div>
-
-        <div class="row folio-entries">
-          <!-- EventVerse -->
-          <div class="column entry">
-            <a
-              href="images/folio/eventverse.jpg"
-              class="entry__link glightbox"
-              data-glightbox="title: EventVerse; description: .entry__desc-01"
+          <div class="flex gap-2">
+            <button
+              id="prevLightBtn"
+              type="button"
+              aria-label="Previous photo"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink/20 bg-cream text-ink hover:border-berry hover:text-berry"
             >
-              <div class="entry__thumb">
-                <img src="images/folio/eventverse.jpg" alt="EventVerse" />
-              </div>
-              <div class="entry__info">
-                <h4 class="entry__title">EventVerse</h4>
-                <div class="entry__cat">Full Stack Web App</div>
-              </div>
-            </a>
-
-            <div class="glightbox-desc entry__desc-01">
-              <p>
-                EventVerse is an event management platform where users can
-                discover events, register easily, and receive participation
-                certificates. Organizers can create and manage events while
-                participants can connect with each other.
-                <br />
-                <a href="https://event-vrs.netlify.app/" target="_blank"
-                  >Project Link</a
-                >
-              </p>
-            </div>
-          </div>
-
-          <!-- RC Explore -->
-          <div class="column entry">
-            <a
-              href="images/folio/rcexplore.jpg"
-              class="entry__link glightbox"
-              data-glightbox="title: RC Explore; description: .entry__desc-02"
+              <i data-lucide="chevron-left" class="h-4 w-4"></i>
+            </button>
+            <button
+              id="nextLightBtn"
+              type="button"
+              aria-label="Next photo"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink/20 bg-cream text-ink hover:border-berry hover:text-berry"
             >
-              <div class="entry__thumb">
-                <img src="images/folio/RCexplore.jpg" alt="RC Explore" />
-              </div>
-              <div class="entry__info">
-                <h4 class="entry__title">RC Explore</h4>
-                <div class="entry__cat">3D Campus Web Platform</div>
-              </div>
-            </a>
-
-            <div class="glightbox-desc entry__desc-02">
-              <p>
-                RC Explore is a smart college platform that helps students
-                navigate the campus using an interactive 3D model. It includes
-                features like student and teacher profiles, lost & found system,
-                events, mentorship, clubs, and achievements.
-                <br />
-                <a
-                  href="https://github.com/yourusername/rcexplore"
-                  target="_blank"
-                  >Project Link</a
-                >
-              </p>
-            </div>
-          </div>
-
-          <!-- SpaceMeet -->
-          <div class="column entry">
-            <a
-              href="images/folio/spacemeet.jpg"
-              class="entry__link glightbox"
-              data-glightbox="title: SpaceMeet; description: .entry__desc-03"
-            >
-              <div class="entry__thumb">
-                <img src="images/folio/spacemeet.jpg" alt="SpaceMeet" />
-              </div>
-              <div class="entry__info">
-                <h4 class="entry__title">SpaceMeet</h4>
-                <div class="entry__cat">Collaboration Platform</div>
-              </div>
-            </a>
-
-            <div class="glightbox-desc entry__desc-03">
-              <p>
-                SpaceMeet is a real-time collaboration platform where teams can
-                create documents, brainstorm using whiteboards, and work
-                together seamlessly in a shared workspace.
-                <br />
-                <a href="https://spacemeet-wheat.vercel.app" target="_blank"
-                  >Project Link
-                </a>
-              </p>
-            </div>
+              <i data-lucide="chevron-right" class="h-4 w-4"></i>
+            </button>
           </div>
         </div>
-        <!-- folio entries -->
-      </section>
-
-      <footer id="footer" class="s-footer target-section">
-        <div class="row">
-          <div class="column lg-12">
-            <div class="section-header light-on-dark" data-num="03">
-              <h2 class="text-display-title">Get In Touch.</h2>
-            </div>
-            <!-- end section-header -->
-          </div>
-        </div>
-
-        <div class="row s-footer__content">
-          <div class="column xl-6 md-12 s-footer__block s-footer__about">
-            <p class="attention-getter">
-              I love turning ideas into real applications and constantly
-              exploring new challenges. If you have a project, collaboration, or
-              just want to say hi, feel free to reach out—I’d love to connect!
-            </p>
-          </div>
-          <!-- end section-footer__about -->
-
-          <div class="column xl-6 md-12 s-footer__block s-footer__site-links">
-            <div class="row">
-              <div class="column xl-4 lg-5 md-6 tab-12">
-                <h5>Follow Me</h5>
-                <ul class="link-list">
-                  <li>
-                    <a
-                      href="https://www.instagram.com/ankit_singh_dhami_369/"
-                      target="_blank"
-                      >Instagram</a
-                    >
-                  </li>
-
-                  <li>
-                    <a
-                      href="https://github.com/Ankit-Singh-Dhami"
-                      target="_blank"
-                      >GitHub</a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      href="https://www.linkedin.com/in/ankit-singh-dhami-411191341/"
-                      target="_blank"
-                      >LinkedIn</a
-                    >
-                  </li>
-                </ul>
-              </div>
-              <div class="column xl-6 md-6 tab-12">
-                <h5>Contact Me</h5>
-                <ul class="link-list">
-                  <li>
-                    <a href="mailto:ankitsinghdhami32@gmail.com"
-                      >ankitsinghdhami32@gmail.com</a
-                    >
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <!-- end section-footer__site-links -->
-        </div>
-        <!-- end section-footer__content -->
-
-        <div class="row s-footer__buttons">
-          <div class="column xl-6 tab-12">
-            <!-- This will open the user's email client -->
-            <a
-              href="mailto:ankitsinghdhami32@gmail.com"
-              class="btn btn--primary btn--large u-fullwidth"
-            >
-              Message Me
-            </a>
-          </div>
-
-          <div class="column xl-6 tab-12">
-            <!-- Link to your resume PDF or hosted CV -->
-            <a
-              href="images/ankit_resume.pdf"
-              target="_blank"
-              class="btn btn--stroke btn--large u-fullwidth"
-            >
-              Get My CV
-            </a>
-          </div>
-        </div>
-        <!-- end section-footer__buttons -->
-
-        <div class="row s-footer__bottom">
-          <div class="column xl-6 lg-12">
-            <div class="s-footer__logo-social">
-              <!-- Logo -->
-
-              <div class="s-footer__logo-social">
-                <!-- Social Links -->
-                <ul
-                  class="s-footer__social social-list"
-                  style="
-                    display: flex;
-                    gap: 20px;
-                    list-style: none;
-                    padding: 0;
-                    margin: 0;
-                  "
-                >
-                  <li>
-                    <a
-                      href="https://www.instagram.com/ankit_singh_dhami_369/"
-                      target="_blank"
-                      aria-label="Instagram"
-                    >
-                      <i class="fab fa-instagram fa-2x"></i>
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://github.com/Ankit-Singh-Dhami"
-                      target="_blank"
-                      aria-label="GitHub"
-                    >
-                      <i class="fab fa-github fa-2x"></i>
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://www.linkedin.com/in/ankit-singh-dhami-411191341/"
-                      target="_blank"
-                      aria-label="LinkedIn"
-                    >
-                      <i class="fab fa-linkedin fa-2x"></i>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <!-- end section-footer__social -->
-        </div>
-        <!-- end section-footer__bottom -->
-
-        <div class="ss-go-top">
-          <a class="smoothscroll" title="Back to Top" href="#top">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              style="fill: rgba(0, 0, 0, 1)"
-            >
-              >
-              <path
-                d="M5.536 21.886a1.004 1.004 0 0 0 1.033-.064l13-9a1 1 0 0 0 0-1.644l-13-9A1 1 0 0 0 5 3v18a1 1 0 0 0 .536.886z"
-              ></path>
-            </svg>
-          </a>
-          <span>Back To Top</span>
-        </div>
-        <!-- end ss-go-top -->
-      </footer>
-      <!-- end s-footer -->
+      </div>
     </div>
-    <!-- end page-wrap -->
 
-    <!-- Java Script
-    ================================================== -->
-    <script src="js/plugins.js"></script>
-    <script src="js/main.js"></script>
+    <!-- MODAL: Say Hello / Collaborate -->
+    <!-- MODAL: Say Hello / Smart Dispatch -->
+    <div
+      id="connectModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="connectTitle"
+    >
+      <div
+        class="paper-cream editor-box relative w-full max-w-md rounded-xl p-6 shadow-2xl"
+      >
+        <span class="handle handle-tl"></span>
+        <span class="handle handle-tr"></span>
+        <span class="handle handle-bl"></span>
+        <span class="handle handle-br"></span>
+
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span
+              class="sticky-note inline-block -rotate-2 px-2.5 py-0.5 text-[11px] font-bold text-ink"
+              >Smart Dispatch</span
+            >
+            <h3
+              id="connectTitle"
+              class="mt-2 font-display text-2xl font-bold text-ink"
+            >
+              Say Hello!
+            </h3>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              id="qrToggleBtn"
+              type="button"
+              class="rounded-full border border-ink/20 bg-white px-3 py-1 text-[11px] font-bold text-ink transition hover:border-berry hover:text-berry"
+            >
+              Show QR
+            </button>
+            <button
+              id="closeConnectBtn"
+              type="button"
+              aria-label="Close contact dialog"
+              class="rounded-full p-1.5 text-ink/70 hover:bg-cream-dark"
+            >
+              <i data-lucide="x" class="h-5 w-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 1: Form View -->
+        <form id="connectForm" class="mt-4 space-y-3">
+          <div>
+            <label
+              for="senderName"
+              class="mb-1 block text-xs font-bold text-ink"
+              >Your Name *</label
+            >
+            <input
+              id="senderName"
+              type="text"
+              required
+              placeholder="Your name"
+              class="w-full rounded-lg border-2 border-ink/20 bg-white px-3.5 py-2 text-sm outline-none focus:border-berry"
+            />
+          </div>
+          <div>
+            <label
+              for="senderTopic"
+              class="mb-1 block text-xs font-bold text-ink"
+              >What's this about?</label
+            >
+            <select
+              id="senderTopic"
+              class="w-full rounded-lg border-2 border-ink/20 bg-white px-3 py-2 text-sm outline-none focus:border-berry"
+            >
+              <option>AI / Full-Stack Project</option>
+              <option>Internship / Opportunity</option>
+              <option>Hackathon / Collaboration</option>
+              <option>Just saying hi!</option>
+            </select>
+          </div>
+          <div>
+            <label for="senderMsg" class="mb-1 block text-xs font-bold text-ink"
+              >Message</label
+            >
+            <textarea
+              id="senderMsg"
+              rows="3"
+              placeholder="Tell me about your idea..."
+              class="w-full rounded-lg border-2 border-ink/20 bg-white px-3.5 py-2 text-sm outline-none focus:border-berry"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full rounded-full bg-berry py-2.5 font-display text-sm font-bold text-white shadow transition hover:bg-berry-deep"
+          >
+            Generate Dispatch Ticket ✦
+          </button>
+        </form>
+
+        <!-- Step 2: Ticket View -->
+        <div id="connectTicketView" class="mt-4 hidden space-y-3">
+          <div
+            class="relative rounded-xl border-2 border-ink bg-white p-4 shadow-sm"
+          >
+            <span
+              id="dispatchStamp"
+              class="dispatch-stamp absolute -right-2 -top-3 rounded border-2 border-berry bg-sticky px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-widest text-berry"
+              >READY ✦</span
+            >
+            <p
+              class="text-[11px] font-bold uppercase tracking-wider text-berry"
+            >
+              Dispatch Preview
+            </p>
+            <pre
+              id="dispatchPreviewText"
+              class="mt-2 whitespace-pre-wrap font-mono text-xs leading-relaxed text-ink/85"
+            ></pre>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              id="sendWaBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-600 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
+            >
+              <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+              WhatsApp
+            </button>
+            <button
+              id="sendMailBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full bg-berry py-2 text-xs font-bold text-white transition hover:bg-berry-deep"
+            >
+              <i data-lucide="mail" class="h-3.5 w-3.5"></i>
+              Email App
+            </button>
+            <button
+              id="copyLinkedInBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-ink bg-sticky py-2 text-xs font-bold text-ink transition hover:bg-white"
+            >
+              <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+              Copy + LinkedIn
+            </button>
+            <button
+              id="downloadVcardBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-ink/20 bg-white py-2 text-xs font-bold text-ink transition hover:border-berry hover:text-berry"
+            >
+              <i data-lucide="user-plus" class="h-3.5 w-3.5"></i>
+              Save Contact
+            </button>
+          </div>
+
+          <button
+            id="editDispatchBtn"
+            type="button"
+            class="w-full pt-1 text-center text-xs font-semibold text-ink/60 hover:text-berry"
+          >
+            ← Edit Message
+          </button>
+        </div>
+
+        <!-- Step 3: QR View -->
+        <div
+          id="connectQrView"
+          class="mt-4 hidden flex-col items-center rounded-xl border-2 border-ink bg-white p-5 text-center"
+        >
+          <p class="text-xs font-bold text-berry">
+            Scan with Phone to WhatsApp
+          </p>
+          <img
+            id="connectQrImg"
+            src=""
+            alt="WhatsApp QR Code"
+            class="my-3 h-40 w-40 rounded border border-ink/10 p-1"
+          />
+          <p class="text-[11px] text-ink/65">
+            Opens WhatsApp directly to +91 8595146629 with your message
+            pre-filled.
+          </p>
+        </div>
+
+        <!-- Recent Dispatches Log -->
+        <div
+          id="savedMsgsWrap"
+          class="mt-4 hidden border-t border-dashed border-ink/20 pt-3"
+        >
+          <p class="text-[11px] font-bold uppercase tracking-wider text-berry">
+            Recent dispatches
+          </p>
+          <ul
+            id="savedMsgsList"
+            class="mt-1.5 space-y-1.5 text-xs text-ink/80"
+          ></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Swap Photo -->
+    <div
+      id="photoModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="photoModalTitle"
+    >
+      <div
+        class="paper-cream editor-box relative w-full max-w-md rounded-xl p-6 shadow-2xl"
+      >
+        <span class="handle handle-tl"></span>
+        <span class="handle handle-tr"></span>
+        <span class="handle handle-bl"></span>
+        <span class="handle handle-br"></span>
+        <div class="flex items-start justify-between">
+          <div>
+            <span
+              class="sticky-note inline-block -rotate-2 px-2.5 py-0.5 text-[11px] font-bold text-ink"
+              >Live Preview</span
+            >
+            <h3
+              id="photoModalTitle"
+              class="mt-2 font-display text-2xl font-bold text-ink"
+            >
+              Swap Photos
+            </h3>
+          </div>
+          <button
+            id="closePhotoModal"
+            type="button"
+            aria-label="Close photo dialog"
+            class="rounded-full p-1.5 text-ink/70 hover:bg-cream-dark"
+          >
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </div>
+        <div class="mt-4 space-y-3">
+          <label
+            class="flex cursor-pointer items-center justify-between rounded-lg border-2 border-dashed border-ink/25 bg-white px-4 py-3 text-xs font-semibold hover:border-berry"
+          >
+            <span>1. Hero Portrait</span>
+            <span class="rounded-full bg-berry px-3 py-1 text-white"
+              >Choose File</span
+            >
+            <input
+              id="heroFileInput"
+              type="file"
+              accept="image/*"
+              class="hidden"
+            />
+          </label>
+          <label
+            class="flex cursor-pointer items-center justify-between rounded-lg border-2 border-dashed border-ink/25 bg-white px-4 py-3 text-xs font-semibold hover:border-berry"
+          >
+            <span>2. "Who Am I?" Portrait</span>
+            <span class="rounded-full bg-berry px-3 py-1 text-white"
+              >Choose File</span
+            >
+            <input
+              id="aboutFileInput"
+              type="file"
+              accept="image/*"
+              class="hidden"
+            />
+          </label>
+          <label
+            class="flex cursor-pointer items-center justify-between rounded-lg border-2 border-dashed border-ink/25 bg-white px-4 py-3 text-xs font-semibold hover:border-berry"
+          >
+            <span>3. Footer Portrait</span>
+            <span class="rounded-full bg-berry px-3 py-1 text-white"
+              >Choose File</span
+            >
+            <input
+              id="footerFileInput"
+              type="file"
+              accept="image/*"
+              class="hidden"
+            />
+          </label>
+        </div>
+        <div class="mt-5 flex justify-end gap-2">
+          <button
+            id="resetPhotosBtn"
+            type="button"
+            class="rounded-full border border-ink/20 bg-white px-4 py-2 text-xs font-semibold hover:border-berry"
+          >
+            Reset Selected
+          </button>
+          <button
+            id="donePhotoBtn"
+            type="button"
+            class="rounded-full bg-ink px-5 py-2 text-xs font-semibold text-white"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="pointer-events-none fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-white shadow-xl"
+    ></div>
+
+    <script>
+      const PROJECTS = [
+        {
+          id: "autoverify",
+          cat: "ai",
+          tag: "Agentic AI",
+          title: "AutoVerify AI",
+          subtitle: "Autonomous Invoice & PO Reconciliation Agent",
+          stack: [
+            "Next.js",
+            "TypeScript",
+            "Node.js",
+            "Express.js",
+            "MySQL",
+            "Gemini API",
+          ],
+          points: [
+            "Extracts PDF line items into strict JSON schemas and cross-checks quantities and prices against MySQL purchase orders.",
+            "Threshold guardrails (AUTO_APPROVED vs. PENDING_APPROVAL) catch overcharges, draft vendor dispute emails, and log every decision.",
+          ],
+        },
+        {
+          id: "triageflow",
+          cat: "ai",
+          tag: "Agentic AI",
+          title: "TriageFlow",
+          subtitle: "Customer Support & Refund Automation System",
+          stack: [
+            "React.js",
+            "TypeScript",
+            "Node.js",
+            "Express.js",
+            "MySQL",
+            "MongoDB",
+            "Gemini API",
+          ],
+          points: [
+            "Classifies incoming tickets and runs SQL lookup tools to verify order eligibility, resolving routine queries and low-value refunds in seconds.",
+            "Human-in-the-loop escalation preserves full tool-call logs for high-value or ambiguous cases.",
+          ],
+        },
+        {
+          id: "rcexplore",
+          cat: "platform",
+          tag: "3D & Full-Stack",
+          title: "RC Explore",
+          subtitle: "Smart 3D Campus Navigation & Student Platform",
+          stack: [
+            "Next.js",
+            "TypeScript",
+            "Convex",
+            "Clerk",
+            "3D Campus Model",
+          ],
+          points: [
+            "Embeds an interactive 3D campus and classroom map into a centralized Next.js portal to cut friction locating rooms, labs, and offices.",
+            "Real-time lost & found board, faculty directory, and mentorship portal backed by reactive Convex queries and Clerk auth.",
+          ],
+        },
+      ];
+
+      const SKILLS = [
+        {
+          group: "Languages",
+          icon: "code-2",
+          items: [
+            "C",
+            "C++",
+            "JavaScript (ES6+)",
+            "TypeScript",
+            "SQL",
+            "HTML5",
+            "CSS3",
+          ],
+        },
+        {
+          group: "Frontend & UI",
+          icon: "layout",
+          items: ["React.js", "Next.js", "Tailwind CSS", "Bootstrap"],
+        },
+        {
+          group: "Backend & APIs",
+          icon: "server",
+          items: [
+            "Node.js",
+            "Express.js",
+            "Convex",
+            "REST APIs",
+            "Webhooks & Uploads",
+          ],
+        },
+        {
+          group: "Databases",
+          icon: "database",
+          items: ["MySQL", "MongoDB", "Firebase"],
+        },
+        {
+          group: "AI & Automation",
+          icon: "bot",
+          items: [
+            "LLM API Integration",
+            "Function Calling",
+            "Document Extraction",
+            "Rule-Based Validation",
+            "HITL Workflows",
+          ],
+        },
+        {
+          group: "Developer Tools",
+          icon: "wrench",
+          items: ["Git", "GitHub", "Postman", "CLI Basics"],
+        },
+      ];
+
+      const GALLERY = [
+        {
+          src: "/images/myPhotos/karnataka.jpeg",
+          title: "NIC 2026 • Karnataka",
+          caption:
+            "Exploring temple architecture while representing Delhi at the National Integration Camp in Hassan, Karnataka.",
+        },
+        {
+          src: "/images/myPhotos/climbing.jpeg",
+          title: "Pure curiosity",
+          caption:
+            "Keeping the playful energy alive outside of code, workshops, and deadlines.",
+        },
+        {
+          src: "/images/myPhotos/culture.jpeg",
+          title: "Culture & nights",
+          caption:
+            "Black embroidered kurta with paisley shawl — celebrating traditions and new perspectives.",
+        },
+      ];
+
+      const state = {
+        projFilter: "all",
+        galleryIdx: 0,
+        messages: [],
+        defaultPhotos: {},
+        audioCtx: null,
+      };
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove("hidden");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2600);
+      }
+
+      function renderProjects() {
+        const grid = document.getElementById("projectsGrid");
+        const list =
+          state.projFilter === "all"
+            ? PROJECTS
+            : PROJECTS.filter((p) => p.cat === state.projFilter);
+        grid.innerHTML = list
+          .map(
+            (p) => `
+        <article class="tilt-card flex flex-col justify-between rounded-2xl border-2 border-ink bg-white p-6 shadow-md">
+          <div>
+            <span class="inline-block rounded-full bg-berry/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-berry">${p.tag}</span>
+            <h3 class="mt-3 font-display text-2xl font-bold text-ink">${p.title}</h3>
+            <p class="text-xs font-semibold text-ink/65">${p.subtitle}</p>
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink/80">
+              ${p.points.map((pt) => `<li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-hotpink"></span><span>${pt}</span></li>`).join("")}
+            </ul>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-1.5 border-t border-dashed border-ink/20 pt-4">
+            ${p.stack.map((s) => `<span class="rounded bg-cream px-2 py-0.5 font-mono text-[10px] font-semibold text-ink">${s}</span>`).join("")}
+          </div>
+        </article>
+      `,
+          )
+          .join("");
+      }
+
+      function renderSkills() {
+        const grid = document.getElementById("skillsGrid");
+        grid.innerHTML = SKILLS.map(
+          (sk) => `
+        <div class="tilt-card rounded-xl border-2 border-ink/15 bg-white p-5 shadow-sm">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-berry text-white">
+              <i data-lucide="${sk.icon}" class="h-4 w-4"></i>
+            </span>
+            <h3 class="font-display text-lg font-bold text-ink">${sk.group}</h3>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            ${sk.items.map((it) => `<span class="rounded-full border border-ink/15 bg-cream px-3 py-1 text-xs font-semibold text-ink">${it}</span>`).join("")}
+          </div>
+        </div>
+      `,
+        ).join("");
+      }
+
+      function updateSimulator(val) {
+        const poTotal = 10000;
+        const invoiceTotal = Number(val);
+        const diff = invoiceTotal - poTotal;
+        const absPct = Math.abs(diff) / poTotal;
+        const approved = absPct <= 0.02;
+
+        document.getElementById("invoiceValueLabel").textContent =
+          "₹" + invoiceTotal.toLocaleString("en-IN");
+        const badge = document.getElementById("agentStatusBadge");
+        const out = document.getElementById("agentJsonOutput");
+        const note = document.getElementById("agentNote");
+
+        if (approved) {
+          badge.textContent = "AUTO_APPROVED";
+          badge.className =
+            "rounded-full bg-emerald-400 px-3.5 py-1 font-mono text-xs font-bold text-ink";
+          out.className =
+            "mt-4 overflow-x-auto rounded-xl border border-white/20 bg-ink/85 p-4 font-mono text-xs leading-relaxed text-emerald-300";
+          note.textContent =
+            "Within ±2% tolerance guardrail. Purchase order reconciled automatically and recorded in the audit log.";
+        } else {
+          badge.textContent = "PENDING_APPROVAL";
+          badge.className =
+            "rounded-full bg-sticky px-3.5 py-1 font-mono text-xs font-bold text-ink";
+          out.className =
+            "mt-4 overflow-x-auto rounded-xl border border-white/20 bg-ink/85 p-4 font-mono text-xs leading-relaxed text-amber-300";
+          note.textContent =
+            "Exceeds ±2% threshold! Escalated to human reviewer with a pre-drafted vendor discrepancy email.";
+        }
+
+        out.textContent = JSON.stringify(
+          {
+            po_total_inr: poTotal,
+            invoice_total_inr: invoiceTotal,
+            variance_inr: diff,
+            variance_pct: Number(((diff / poTotal) * 100).toFixed(2)),
+            decision: approved ? "AUTO_APPROVED" : "PENDING_APPROVAL",
+            action: approved
+              ? "log_audit_and_close"
+              : "draft_dispute_email_and_notify_human",
+          },
+          null,
+          2,
+        );
+      }
+
+      function initSimulator() {
+        const slider = document.getElementById("invoiceSlider");
+        slider.addEventListener("input", () => updateSimulator(slider.value));
+        document.querySelectorAll(".preset-inv").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            slider.value = btn.dataset.preset;
+            updateSimulator(slider.value);
+          });
+        });
+        updateSimulator(slider.value);
+      }
+
+      function playInstrumentTone(type) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!state.audioCtx) state.audioCtx = new AC();
+          if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+          const ctx = state.audioCtx;
+          const now = ctx.currentTime;
+          const fb = document.getElementById("instFeedback");
+
+          if (type === "flute") {
+            const notes = [523.25, 587.33, 659.25];
+            notes.forEach((f, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(f, now + i * 0.2);
+              g.gain.setValueAtTime(0.0001, now + i * 0.2);
+              g.gain.linearRampToValueAtTime(0.11, now + i * 0.2 + 0.05);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.2 + 0.35);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(now + i * 0.2);
+              osc.stop(now + i * 0.2 + 0.38);
+            });
+            fb.textContent = "♪ Soft airy flute phrase (C5–D5–E5)";
+          } else if (type === "guitar") {
+            [164.81, 246.94, 329.63, 392.0].forEach((f, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(f, now + i * 0.04);
+              g.gain.setValueAtTime(0.0001, now + i * 0.04);
+              g.gain.linearRampToValueAtTime(0.1, now + i * 0.04 + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.04 + 1.1);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(now + i * 0.04);
+              osc.stop(now + i * 0.04 + 1.15);
+            });
+            fb.textContent = "♪ Warm acoustic Em strum";
+          } else {
+            [261.63, 329.63, 392.0, 493.88].forEach((f) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(f, now);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.08, now + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0008, now + 1.2);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + 1.25);
+            });
+            fb.textContent = "♪ Dreamy piano Cmaj7 chord";
+          }
+        } catch (e) {}
+      }
+
+      function initInstrumentBtns() {
+        document.querySelectorAll(".inst-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            btn.classList.remove("pad-hit");
+            void btn.offsetWidth;
+            btn.classList.add("pad-hit");
+            playInstrumentTone(btn.dataset.inst);
+          });
+        });
+      }
+
+      function initHeroSwitcher() {
+        const heroImg = document.getElementById("heroPhotoImg");
+        const b1 = document.getElementById("heroShotBtn1");
+        const b2 = document.getElementById("heroShotBtn2");
+        const altSrc = "/images/myPhotos/main2.jpeg";
+        const origSrc = heroImg.src;
+
+        function switchShot(first) {
+          heroImg.style.opacity = "0.35";
+          setTimeout(() => {
+            heroImg.src = first ? state.defaultPhotos.hero || origSrc : altSrc;
+            heroImg.style.opacity = "1";
+          }, 110);
+          b1.classList.toggle("bg-hotpink", first);
+          b1.classList.toggle("text-white", first);
+          b1.classList.toggle("text-white/80", !first);
+          b2.classList.toggle("bg-hotpink", !first);
+          b2.classList.toggle("text-white", !first);
+          b2.classList.toggle("text-white/80", first);
+        }
+        b1.addEventListener("click", () => switchShot(true));
+        b2.addEventListener("click", () => switchShot(false));
+      }
+
+      function initProjectTabs() {
+        const tabs = document.querySelectorAll(".proj-tab");
+        tabs.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.projFilter = btn.dataset.projFilter;
+            tabs.forEach((t) => {
+              const active = t === btn;
+              t.classList.toggle("bg-berry", active);
+              t.classList.toggle("text-white", active);
+              t.classList.toggle("text-ink/70", !active);
+            });
+            renderProjects();
+          });
+        });
+      }
+
+      function initLightbox() {
+        const modal = document.getElementById("lightboxModal");
+        const img = document.getElementById("lightboxImg");
+        const title = document.getElementById("lightboxTitle");
+        const caption = document.getElementById("lightboxCaption");
+
+        function show(idx) {
+          state.galleryIdx = (idx + GALLERY.length) % GALLERY.length;
+          const g = GALLERY[state.galleryIdx];
+          img.src = g.src;
+          img.alt = g.title;
+          title.textContent = g.title;
+          caption.textContent = g.caption;
+        }
+        function close() {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+
+        document.querySelectorAll(".gallery-trigger").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            show(Number(btn.dataset.galleryIdx) || 0);
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+          });
+        });
+        document
+          .getElementById("closeLightboxBtn")
+          .addEventListener("click", close);
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) close();
+        });
+        document
+          .getElementById("prevLightBtn")
+          .addEventListener("click", () => show(state.galleryIdx - 1));
+        document
+          .getElementById("nextLightBtn")
+          .addEventListener("click", () => show(state.galleryIdx + 1));
+        document.addEventListener("keydown", (e) => {
+          if (modal.classList.contains("hidden")) return;
+          if (e.key === "Escape") close();
+          if (e.key === "ArrowLeft") show(state.galleryIdx - 1);
+          if (e.key === "ArrowRight") show(state.galleryIdx + 1);
+        });
+      }
+
+      function toggleModal(id, open) {
+        const el = document.getElementById(id);
+        el.classList.toggle("hidden", !open);
+        el.classList.toggle("flex", open);
+      }
+
+      function initModalsAndActions() {
+        const menuBtn = document.getElementById("mobileMenuBtn");
+        const mobMenu = document.getElementById("mobileMenu");
+        menuBtn.addEventListener("click", () =>
+          mobMenu.classList.toggle("hidden"),
+        );
+        document
+          .querySelectorAll(".mobile-nav-link")
+          .forEach((l) =>
+            l.addEventListener("click", () => mobMenu.classList.add("hidden")),
+          );
+
+        [
+          "openConnectBtnNav",
+          "openConnectBtnMob",
+          "openConnectBtnHero",
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el)
+            el.addEventListener("click", () => {
+              mobMenu.classList.add("hidden");
+              toggleModal("connectModal", true);
+            });
+        });
+        document
+          .getElementById("closeConnectBtn")
+          .addEventListener("click", () => toggleModal("connectModal", false));
+        document
+          .getElementById("connectModal")
+          .addEventListener("click", (e) => {
+            if (e.target.id === "connectModal")
+              toggleModal("connectModal", false);
+          });
+
+        document
+          .getElementById("connectForm")
+          .addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("senderName").value.trim();
+            if (!name) return;
+            const topic = document.getElementById("senderTopic").value;
+            state.messages.unshift({ name, topic });
+            document.getElementById("savedMsgsWrap").classList.remove("hidden");
+            document.getElementById("savedMsgsList").innerHTML = state.messages
+              .map(
+                (m) =>
+                  `<li class="rounded border border-ink/10 bg-white px-2.5 py-1.5"><strong>${m.name}</strong> — ${m.topic}</li>`,
+              )
+              .join("");
+            e.target.reset();
+            showToast("Note saved in preview from " + name + "!");
+          });
+
+        const heroImg = document.getElementById("heroPhotoImg");
+        const aboutImg = document.getElementById("aboutPhotoImg");
+        const footerImg = document.getElementById("footerPhotoImg");
+        state.defaultPhotos = {
+          hero: heroImg.src,
+          about: aboutImg.src,
+          footer: footerImg.src,
+        };
+
+        ["openPhotoBtnNav", "openPhotoBtnMob"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el)
+            el.addEventListener("click", () => {
+              mobMenu.classList.add("hidden");
+              toggleModal("photoModal", true);
+            });
+        });
+        document
+          .getElementById("closePhotoModal")
+          .addEventListener("click", () => toggleModal("photoModal", false));
+        document
+          .getElementById("donePhotoBtn")
+          .addEventListener("click", () => toggleModal("photoModal", false));
+        document.getElementById("photoModal").addEventListener("click", (e) => {
+          if (e.target.id === "photoModal") toggleModal("photoModal", false);
+        });
+
+        function bindUpload(inputId, imgEl, key, label) {
+          document.getElementById(inputId).addEventListener("change", (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = (ev) => {
+              imgEl.src = ev.target.result;
+              if (key === "hero") state.defaultPhotos.hero = ev.target.result;
+              showToast(label + " updated!");
+            };
+            r.readAsDataURL(f);
+          });
+        }
+        bindUpload("heroFileInput", heroImg, "hero", "Hero portrait");
+        bindUpload("aboutFileInput", aboutImg, "about", "Who Am I? portrait");
+        bindUpload("footerFileInput", footerImg, "footer", "Footer portrait");
+
+        const origHero = heroImg.src;
+        document
+          .getElementById("resetPhotosBtn")
+          .addEventListener("click", () => {
+            state.defaultPhotos.hero = origHero;
+            heroImg.src = origHero;
+            aboutImg.src = state.defaultPhotos.about;
+            footerImg.src = state.defaultPhotos.footer;
+            showToast("Default photos restored.");
+          });
+
+        document
+          .getElementById("copyEmailBtn")
+          .addEventListener("click", () => {
+            const email = "ankitsinghdhami32@gmail.com";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard
+                .writeText(email)
+                .then(() => showToast("Email copied: " + email))
+                .catch(() => fallbackCopy(email));
+            } else {
+              fallbackCopy(email);
+            }
+          });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (e) {}
+        document.body.removeChild(ta);
+        showToast("Email copied: " + text);
+      }
+
+      const CONTACT_PHONE = "918595146629";
+      const CONTACT_EMAIL = "ankitsinghdhami32@gmail.com";
+      const CONTACT_LINKEDIN =
+        "https://www.linkedin.com/in/ankit-singh-dhami-411191341/";
+
+      const connectForm = document.getElementById("connectForm");
+      const ticketView = document.getElementById("connectTicketView");
+      const qrView = document.getElementById("connectQrView");
+      const qrToggleBtn = document.getElementById("qrToggleBtn");
+      const dispatchStamp = document.getElementById("dispatchStamp");
+
+      let currentDispatch = { name: "", topic: "", subject: "", body: "" };
+
+      function playDispatchChime() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!state.audioCtx) state.audioCtx = new AC();
+          if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+          const ctx = state.audioCtx;
+          const now = ctx.currentTime;
+          [523.25, 659.25].forEach((f, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f, now + i * 0.08);
+            g.gain.setValueAtTime(0.0001, now + i * 0.08);
+            g.gain.linearRampToValueAtTime(0.08, now + i * 0.08 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.08 + 0.35);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.4);
+          });
+        } catch (e) {}
+      }
+
+      function logDispatch(channel) {
+        state.messages.unshift({
+          name: currentDispatch.name,
+          topic: currentDispatch.topic,
+          channel,
+        });
+        document.getElementById("savedMsgsWrap").classList.remove("hidden");
+        document.getElementById("savedMsgsList").innerHTML = state.messages
+          .map(
+            (m) =>
+              `<li class="rounded border border-ink/10 bg-white px-2.5 py-1.5"><strong>${m.name}</strong> — ${m.topic} <span class="text-ink/50">(${m.channel})</span></li>`,
+          )
+          .join("");
+      }
+
+      function setStamp(label) {
+        dispatchStamp.classList.remove("dispatch-stamp");
+        void dispatchStamp.offsetWidth;
+        dispatchStamp.textContent = label;
+        dispatchStamp.classList.add("dispatch-stamp");
+      }
+
+      function updateDispatchQR() {
+        const text =
+          currentDispatch.body ||
+          "Hi Ankit, saw your portfolio and wanted to connect!";
+        const waUrl = `https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent(text)}`;
+        document.getElementById("connectQrImg").src =
+          `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(waUrl)}`;
+      }
+
+      connectForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("senderName").value.trim();
+        const topic = document.getElementById("senderTopic").value;
+        const msg = document.getElementById("senderMsg").value.trim();
+        if (!name) return;
+
+        currentDispatch = {
+          name,
+          topic,
+          subject: `[Portfolio] ${topic} — from ${name}`,
+          body: `Hi Ankit,\n\nName: ${name}\nTopic: ${topic}\n\n${msg || "Would love to connect!"}`,
+        };
+
+        document.getElementById("dispatchPreviewText").textContent =
+          currentDispatch.body;
+        connectForm.classList.add("hidden");
+        qrView.classList.add("hidden");
+        qrView.classList.remove("flex");
+        ticketView.classList.remove("hidden");
+        qrToggleBtn.textContent = "Show QR";
+        setStamp("READY ✦");
+        playDispatchChime();
+      });
+
+      document
+        .getElementById("editDispatchBtn")
+        .addEventListener("click", () => {
+          ticketView.classList.add("hidden");
+          connectForm.classList.remove("hidden");
+        });
+
+      qrToggleBtn.addEventListener("click", () => {
+        const showingQR = !qrView.classList.contains("hidden");
+        if (showingQR) {
+          qrView.classList.add("hidden");
+          qrView.classList.remove("flex");
+          connectForm.classList.remove("hidden");
+          qrToggleBtn.textContent = "Show QR";
+        } else {
+          updateDispatchQR();
+          connectForm.classList.add("hidden");
+          ticketView.classList.add("hidden");
+          qrView.classList.remove("hidden");
+          qrView.classList.add("flex");
+          qrToggleBtn.textContent = "Back";
+        }
+      });
+
+      document.getElementById("sendWaBtn").addEventListener("click", () => {
+        const waUrl = `https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent(currentDispatch.body)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        setStamp("SENT ✦");
+        logDispatch("WhatsApp");
+        playDispatchChime();
+        showToast("Opening WhatsApp...");
+      });
+
+      document.getElementById("sendMailBtn").addEventListener("click", () => {
+        const mailUrl =
+          `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(currentDispatch.subject)}` +
+          `&body=${encodeURIComponent(currentDispatch.body)}`;
+        window.location.href = mailUrl;
+        setStamp("SENT ✦");
+        logDispatch("Email");
+        playDispatchChime();
+        showToast("Opening your email app...");
+      });
+
+      document
+        .getElementById("copyLinkedInBtn")
+        .addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(currentDispatch.body).catch(() => {});
+          } else {
+            fallbackCopy(currentDispatch.body);
+          }
+          window.open(CONTACT_LINKEDIN, "_blank", "noopener,noreferrer");
+          setStamp("COPIED ✦");
+          logDispatch("LinkedIn");
+          playDispatchChime();
+          showToast("Message copied! Paste it in LinkedIn DM.");
+        });
+
+      document
+        .getElementById("downloadVcardBtn")
+        .addEventListener("click", () => {
+          const vcf = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            "FN:Ankit Singh Dhami",
+            `TEL;TYPE=CELL:+${CONTACT_PHONE}`,
+            `EMAIL:${CONTACT_EMAIL}`,
+            "URL:https://asd-portfolio.vercel.app",
+            "END:VCARD",
+          ].join("\n");
+          const blob = new Blob([vcf], { type: "text/vcard" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "Ankit-Singh-Dhami.vcf";
+          a.click();
+          URL.revokeObjectURL(url);
+          setStamp("SAVED ✦");
+          playDispatchChime();
+          showToast("Contact card downloaded!");
+        });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderProjects();
+        renderSkills();
+        initProjectTabs();
+        initSimulator();
+        initInstrumentBtns();
+        initHeroSwitcher();
+        initLightbox();
+        initModalsAndActions();
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      });
+    </script>
   </body>
 </html>
